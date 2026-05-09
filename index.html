@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    
+    <title>TikTok Video Downloader No Watermark</title>
+    <meta name="description" content="Download Video TikTok Tanpa Watermark - Kualitas HD, Support Semua Link, 100% Gratis, Premium Features">
+    <meta name="keywords" content="TikTok downloader, download video TikTok, InfiNity Dizz, no watermark">
+    <meta name="author" content="InfiNity Dizz v2.0">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/223kqw.jpg">
+    <link rel="apple-touch-icon" href="https://files.catbox.moe/223kqw.jpg">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========== SUPER NEOMORPHIC DARK THEME ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #0f0f0f;
+            --accent-primary: #ff2d75;
+            --accent-secondary: #00f2fe;
+            --accent-green: #39ff14;
+            --accent-purple: #b026ff;
+            --text-white: #ffffff;
+            --text-dim: #a0a0a0;
+            --border-glow: rgba(255,45,117,0.3);
+            --shadow-neo: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        body {
+            background: var(--bg-primary);
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,45,117,0.05) 0%, rgba(0,0,0,1) 90%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Protection Canvas */
+        #shield-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* GLASS CARD STYLE */
+        .glass-card {
+            background: rgba(15,15,15,0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid var(--border-glow);
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-neo);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 30px rgba(255,45,117,0.2);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--accent-primary);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* INPUT */
+        .neo-input {
+            width: 100%;
+            background: rgba(20,20,20,0.9);
+            border: 1.5px solid rgba(255,45,117,0.3);
+            border-radius: 60px;
+            padding: 16px 24px;
+            font-size: 14px;
+            color: white;
+            font-family: monospace;
+            outline: none;
+            transition: 0.2s;
+        }
+        .neo-input:focus {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 15px rgba(0,242,254,0.3);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+            border: none;
+            border-radius: 60px;
+            padding: 16px;
+            font-weight: 800;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-primary:active { transform: scale(0.97); }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--accent-secondary), var(--accent-green));
+            color: #000;
+        }
+
+        /* PREVIEW SECTION */
+        .preview-card {
+            display: none;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid var(--accent-secondary);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        video {
+            width: 100%;
+            border-radius: 24px;
+            background: #000;
+            border: 1px solid var(--accent-primary);
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            background: rgba(0,0,0,0.5);
+            padding: 12px;
+            text-align: center;
+            border-radius: 20px;
+            border-left: 3px solid var(--accent-primary);
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent-secondary);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            flex: 1;
+            background: rgba(20,20,20,0.9);
+            border: 1px solid var(--accent-green);
+            border-radius: 60px;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+            color: white;
+            transition: 0.2s;
+        }
+        .action-btn:hover { background: var(--accent-green); color: #000; }
+
+        /* HISTORY & QUEUE */
+        .list-container {
+            max-height: 180px;
+            overflow-y: auto;
+            margin-top: 12px;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: rgba(20,20,20,0.6);
+            border-radius: 16px;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+        .list-item button {
+            background: var(--accent-primary);
+            border: none;
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* SETTINGS BAR */
+        .settings-bar {
+            display: flex;
+            gap: 12px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .neo-select {
+            flex: 1;
+            background: rgba(20,20,20,0.9);
+            border: 1px solid var(--accent-primary);
+            border-radius: 40px;
+            padding: 10px 16px;
+            color: white;
+            font-family: monospace;
+        }
+
+        /* STEP BOX */
+        .step-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: rgba(20,20,20,0.5);
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent-secondary);
+        }
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255,45,117,0.2);
+            margin-top: 20px;
+            font-size: 10px;
+        }
+
+        /* TOAST */
+        .toast-notif {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 12px;
+            z-index: 1000;
+            animation: fadeInUp 0.3s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="shield-canvas"></canvas>
+
+<div class="container">
+    <div class="header">
+        <div class="logo"> INFINITY<span style="color:#ff2d75;">DIZZ</span> </div>
+        <div class="badge">✦ VERSION 2.0 ✦</div>
+        <div style="font-size: 11px; margin-top: 8px; color: #888;">DOWNLOAD VIDEO TIKTOK HD • NO WATERMARK • 100% GRATIS</div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="glass-card">
+        <input type="text" id="videoLink" class="neo-input" placeholder="📎 Paste link TikTok disini...">
+        
+        <div class="settings-bar">
+            <select id="qualitySelect" class="neo-select">
+                <option value="hd">🎬 VIDEO HD (BEST QUALITY)</option>
+                <option value="sd">📱 VIDEO SD (SIZE KECIL)</option>
+            </select>
+            <select id="langSelect" class="neo-select">
+                <option value="id">🇮🇩 Indonesia</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+        </div>
+        
+        <button id="analyzeBtn" class="btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> ANALYZE & PREVIEW
+        </button>
+        <button id="addQueueBtn" class="btn-primary btn-secondary" style="margin-top: 10px;">
+            <i class="fa-solid fa-plus-circle"></i> TAMBAH KE ANTRIAN
+        </button>
+    </div>
+
+    <!-- PREVIEW SECTION -->
+    <div id="previewCard" class="preview-card">
+        <div id="mediaPreview"></div>
+        <div class="stats-row" id="statsPreview"></div>
+        <div id="infoPreview" style="margin: 15px 0;"></div>
+        <div class="action-buttons">
+            <button id="downloadVideoBtn" class="action-btn"><i class="fa-solid fa-video"></i> VIDEO HD</button>
+            <button id="downloadAudioBtn" class="action-btn"><i class="fa-solid fa-music"></i> AUDIO MP3</button>
+            <button id="copyLinkBtn" class="action-btn"><i class="fa-regular fa-link"></i> COPY LINK</button>
+        </div>
+        <button id="shareBtn" class="action-btn" style="margin-top: 10px; background: var(--accent-purple);"><i class="fa-solid fa-share-alt"></i> BAGIKAN VIDEO</button>
+        <button id="shortenBtn" class="action-btn" style="margin-top: 8px; background: var(--accent-green); color:#000;"><i class="fa-solid fa-link"></i> BUAT LINK PENDEK</button>
+        <div id="shortenResult" style="font-size: 11px; margin-top: 10px; text-align: center;"></div>
+        <button id="newDownloadBtn" class="action-btn" style="margin-top: 10px; background: #333;">🔄 DOWNLOAD VIDEO BARU</button>
+    </div>
+
+    <!-- HISTORY CARD -->
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span><i class="fa-regular fa-clock"></i> 📜 RIWAYAT DOWNLOAD</span>
+            <button id="clearHistoryBtn" style="background: none; border: none; color: #ff2d75; cursor: pointer; font-size: 11px;">HAPUS SEMUA</button>
+        </div>
+        <div id="historyList" class="list-container">
+            <div style="text-align: center; padding: 15px;">Belum ada riwayat</div>
+        </div>
+    </div>
+
+    <!-- QUEUE CARD -->
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+            <span><i class="fa-solid fa-list"></i> 📥 ANTRIAN DOWNLOAD</span>
+            <button id="clearQueueBtn" style="background: none; border: none; color: #ff2d75; cursor: pointer; font-size: 11px;">KOSONGKAN</button>
+        </div>
+        <div id="queueList" class="list-container">
+            <div style="text-align: center; padding: 15px;">Antrian kosong</div>
+        </div>
+        <button id="processQueueBtn" class="btn-primary btn-secondary" style="margin-top: 12px;">▶️ PROSES SEMUA ANTRIAN</button>
+    </div>
+
+    <!-- NOTIFICATION CARD -->
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span><i class="fa-regular fa-bell"></i> 🔔 NOTIFIKASI</span>
+            <button id="enableNotifBtn" class="btn-primary" style="width: auto; padding: 6px 20px; margin: 0;">AKTIFKAN</button>
+        </div>
+        <div style="font-size: 10px; margin-top: 8px;">Dapatkan notifikasi saat download selesai</div>
+    </div>
+
+    <!-- STEP BY STEP -->
+    <div class="glass-card">
+        <div style="font-weight: 800; margin-bottom: 12px;">⚡ CARA DOWNLOAD VIDEO TIKTOK ⚡</div>
+        <div class="step-box"><div class="step-number">1</div><div>Buka TikTok, cari video yang ingin di download</div></div>
+        <div class="step-box"><div class="step-number">2</div><div>Klik "Bagikan" → "Salin tautan"</div></div>
+        <div class="step-box"><div class="step-number">3</div><div>Tempelkan link di kotak input di atas</div></div>
+        <div class="step-box"><div class="step-number">4</div><div>Klik "ANALYZE & PREVIEW"</div></div>
+        <div class="step-box"><div class="step-number">5</div><div>Klik "VIDEO HD" untuk download</div></div>
+        <div class="step-box"><div class="step-number">💡</div><div>Hasil download tersimpan di folder "Downloads"</div></div>
+    </div>
+
+    <!-- SUPPORTED LINKS -->
+    <div class="glass-card">
+        <div style="font-weight: 800; margin-bottom: 8px;">🌐 LINK TIKTOK YANG DIDUKUNG</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="background:#1a1a1a; padding:4px 12px; border-radius:20px; font-size:10px;">tiktok.com/@user/video</span>
+            <span style="background:#1a1a1a; padding:4px 12px; border-radius:20px; font-size:10px;">vm.tiktok.com</span>
+            <span style="background:#1a1a1a; padding:4px 12px; border-radius:20px; font-size:10px;">m.tiktok.com</span>
+            <span style="background:#1a1a1a; padding:4px 12px; border-radius:20px; font-size:10px;">vt.tiktok.com</span>
+            <span style="background:#1a1a1a; padding:4px 12px; border-radius:20px; font-size:10px;">tiktok.com/t/xxx</span>
+            <span style="background:#1a1a1a; padding:4px 12px; border-radius:20px; font-size:10px;">tiktok.com/music/xxx</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <i class="fa-regular fa-copyright"></i> InfiNity Dizz v2.0 • TikTok Video Downloader • 100% Gratis 🔰
+    </div>
+</div>
+
+<!-- ========== SUPER EXTREME PROTECTION ========== -->
+<script>
+    (function() {
+        'use strict';
+        
+        // ========== ANTI DEV TOOLS TOTAL ==========
+        const blockKeys = ['F12', 'F11', 'F10', 'F9', 'F8', 'F7', 'F6', 'F5', 'I', 'U', 'S', 'C', 'V', 'X', 'P', 'J', 'K', 'L', 'H', 'R', 'E', 'Q'];
+        
+        document.addEventListener('keydown', function(e) {
+            if (blockKeys.includes(e.key) ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || 
+                               e.key === 'c' || e.key === 'C' || e.key === 'v' || e.key === 'V' ||
+                               e.key === 'x' || e.key === 'X' || e.key === 'p' || e.key === 'P')) ||
+                (e.ctrlKey && e.key === 'F5') || (e.metaKey && (e.key === 's' || e.key === 'S')) ||
+                e.key === 'PrintScreen' || e.key === 'Delete') {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                showToast('⛔ Akses ditolak!', true);
+                return false;
+            }
+        });
+        
+        // Anti right click
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); showToast('⛔ Proteksi aktif!', true); return false; });
+        document.addEventListener('mousedown', function(e) { if (e.button === 1) { e.preventDefault(); return false; } });
+        
+        // Anti select, copy, cut, drag
+        document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
+        document.addEventListener('copy', function(e) { e.preventDefault(); showToast('⛔ Copy dilarang!', true); return false; });
+        document.addEventListener('cut', function(e) { e.preventDefault(); return false; });
+        document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+        document.addEventListener('drop', function(e) { e.preventDefault(); return false; });
+        
+        // Anti print
+        document.addEventListener('keydown', function(e) { if (e.ctrlKey && e.key === 'p') { e.preventDefault(); showToast('⛔ Print dilarang!', true); return false; } });
+        
+        // Anti debugger SUPER
+        setInterval(function() {
+            const before = new Date().getTime();
+            debugger;
+            const after = new Date().getTime();
+            if (after - before > 50) {
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#ff2d75;text-align:center;"><div><h1>⛔ ACCESS DENIED ⛔</h1><p>Debugging tools are not allowed</p><p>This website is protected by InfiNity Dizz Security</p></div></div>';
+                window.location.href = 'about:blank';
+            }
+        }, 300);
+        
+        // Anti console open detection
+        let consoleOpened = false;
+        const element = new Image();
+        Object.defineProperty(element, 'id', {
+            get: function() {
+                consoleOpened = true;
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#ff2d75;"><h1>🚫 CONSOLE DETECTED 🚫</h1></div>';
+                window.location.href = 'about:blank';
+                throw new Error('Console detected');
+            }
+        });
+        try { console.log(element); } catch(e) {}
+        
+        // Anti bot / scraper / curl / wget
+        const userAgent = navigator.userAgent.toLowerCase();
+        const isBot = /bot|curl|wget|python|php|java|ruby|perl|scrapy|spider|crawler|headless|puppeteer|selenium|phantomjs|requests|axios|node-fetch|got|superagent|scraper|postman|insomnia/i.test(userAgent);
+        const isValidBrowser = /chrome|firefox|safari|edg|opr|brave|mobile|android|iphone|ipad|opera|samsung/i.test(userAgent);
+        if (isBot || !isValidBrowser || navigator.webdriver === true) {
+            alert('🚫 Bot/Scraper Detected! Access Denied 🚫');
+            document.body.innerHTML = '<h1 style="color:red;text-align:center;margin-top:50vh;">⛔ ACCESS DENIED FOR BOTS ⛔</h1>';
+            window.stop();
+        }
+        
+        // Anti view-source
+        if (window.location.protocol === 'view-source:' || window.location.href.includes('view-source')) {
+            window.location.href = 'about:blank';
+        }
+        
+        // Anti fetch/get code dari external
+        const originalFetch = window.fetch;
+        window.fetch = function() {
+            const url = arguments[0];
+            if (typeof url === 'string') {
+                if ((url.includes('raw.githubusercontent') || url.includes('githubusercontent') || url.includes('pastebin') || 
+                     url.includes('gist.github') || (url.includes('.js') && !url.includes(window.location.hostname)))) {
+                    if (url.includes('files.catbox.moe/u4asus.jpg')) {
+                        return originalFetch.apply(this, arguments);
+                    }
+                    console.warn('Blocked fetch attempt:', url);
+                    return Promise.reject(new Error('Access Denied by InfiNity Security'));
+                }
+            }
+            return originalFetch.apply(this, arguments);
+        };
+        
+        // Anti XHR stealing
+        const originalOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function() {
+            const url = arguments[1];
+            if (typeof url === 'string' && !url.includes(window.location.origin) && 
+                (url.includes('github') || url.includes('raw') || url.includes('gist') || url.includes('pastebin'))) {
+                throw new Error('Access Denied by InfiNity Security');
+            }
+            return originalOpen.apply(this, arguments);
+        };
+        
+        // Anti DOM inspector
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+                    if (mutation.target.style.display === 'none') {
+                        mutation.target.style.display = 'block';
+                    }
+                }
+                if (mutation.type === 'childList') {
+                    mutation.addedNodes.forEach(node => {
+                        if (node.nodeType === 1 && node.tagName === 'SCRIPT' && node.src) {
+                            if (node.src.includes('raw.githubusercontent') || node.src.includes('pastebin')) {
+                                node.remove();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+        observer.observe(document.body, { attributes: true, childList: true, subtree: true, attributeFilter: ['style'] });
+        
+        // Anti webhook/discord/telegram bot
+        setInterval(() => {
+            const scripts = document.getElementsByTagName('script');
+            for (let script of scripts) {
+                if (script.src && (script.src.includes('discord.com/api/webhooks') || script.src.includes('api.telegram.org') || script.src.includes('webhook'))) {
+                    script.remove();
+                }
+            }
+        }, 500);
+        
+        // Disable console methods
+        window.console.log = window.console.warn = window.console.error = window.console.info = window.console.debug = function() {};
+        
+        // Protect canvas
+        const originalToDataURL = HTMLCanvasElement.prototype.toDataURL;
+        HTMLCanvasElement.prototype.toDataURL = function() {
+            if (this.id === 'shield-canvas') return originalToDataURL.apply(this, arguments);
+            throw new Error('Canvas capture disabled');
+        };
+        
+        // Anti window.open for malicious
+        const originalOpenWindow = window.open;
+        window.open = function() {
+            console.warn('Blocked popup attempt');
+            return null;
+        };
+        
+        function showToast(msg, isError = false) {
+            let toast = document.createElement('div');
+            toast.className = 'toast-notif';
+            toast.innerHTML = isError ? `⚠️ ${msg}` : `✨ ${msg}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+        
+        console.log('🛡️ InfiNity Dizz Security Active - Super Extreme Protection Enabled');
+    })();
+</script>
+
+<!-- ========== MAIN APPLICATION ========== -->
+<script>
+    (function() {
+        // Canvas effect
+        const canvas = document.getElementById('shield-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        function initCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            for(let i=0;i<25;i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.2,
+                    speedY: (Math.random() - 0.5) * 0.15,
+                    color: `hsla(${Math.random() * 60 + 300}, 80%, 60%, 0.4)`
+                });
+            }
+        }
+        
+        function drawCanvas() {
+            if(!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            for(let p of particles) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if(p.x < -10) p.x = width + 10;
+                if(p.x > width + 10) p.x = -10;
+                if(p.y < -10) p.y = height + 10;
+                if(p.y > height + 10) p.y = -10;
+            }
+            requestAnimationFrame(drawCanvas);
+        }
+        
+        window.addEventListener('resize', () => { resize(); particles = []; initCanvas(); });
+        function resize() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+        initCanvas();
+        resize();
+        drawCanvas();
+        
+        // ========== APP LOGIC ==========
+        let currentData = null;
+        let isLoading = false;
+        let notifPermission = false;
+        let currentLang = 'id';
+        
+        const translations = { id: { analyzing: 'Menganalisis...', success: 'Berhasil!', download: 'Download Video HD', audio: 'Audio MP3' }, en: { analyzing: 'Analyzing...', success: 'Success!', download: 'Download HD Video', audio: 'Audio MP3' } };
+        
+        function showToast(msg, isError = false) {
+            let toast = document.createElement('div');
+            toast.className = 'toast-notif';
+            toast.innerHTML = isError ? `⚠️ ${msg}` : `✨ ${msg}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+        
+        function randomSuffix() { return Math.random().toString(36).substring(2, 5).toUpperCase(); }
+        
+        async function downloadFile(url, filename) {
+            try {
+                showToast(`⏳ Memulai download...`);
+                const response = await fetch(url);
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(blobUrl);
+                showToast(`✅ ${filename}`);
+                if (notifPermission && 'Notification' in window && Notification.permission === 'granted') {
+                    new Notification('Download Selesai!', { body: filename, icon: 'https://files.catbox.moe/223kqw.jpg' });
+                }
+                return true;
+            } catch(e) { showToast(`❌ Gagal download`, true); return false; }
+        }
+        
+        function formatNumber(num) { if(!num) return '0'; if(num>=1e6) return (num/1e6).toFixed(1)+'M'; if(num>=1e3) return (num/1e3).toFixed(1)+'K'; return num.toString(); }
+        
+        // HISTORY
+        let history = JSON.parse(localStorage.getItem('infinity_history') || '[]');
+        function renderHistory() {
+            const historyList = document.getElementById('historyList');
+            if(!historyList) return;
+            if(history.length === 0) { historyList.innerHTML = '<div style="text-align:center; padding:15px;">Belum ada riwayat</div>'; return; }
+            historyList.innerHTML = history.map((h, idx) => `<div class="list-item"><span style="max-width:250px; overflow:hidden;">${h.title || 'Video TikTok'}</span><button class="reuse-history" data-url="${h.url}">PAKAI</button></div>`).join('');
+            document.querySelectorAll('.reuse-history').forEach(btn => { btn.addEventListener('click', () => { document.getElementById('videoLink').value = btn.dataset.url; analyzeNow(); }); });
+        }
+        function saveHistory(url, title) { history.unshift({ url, title, date: new Date().toLocaleTimeString() }); if(history.length>20) history.pop(); localStorage.setItem('infinity_history', JSON.stringify(history)); renderHistory(); }
+        document.getElementById('clearHistoryBtn')?.addEventListener('click', () => { history = []; localStorage.setItem('infinity_history', '[]'); renderHistory(); showToast('Riwayat dihapus'); });
+        
+        // QUEUE
+        let queue = JSON.parse(localStorage.getItem('infinity_queue') || '[]');
+        function renderQueue() {
+            const queueList = document.getElementById('queueList');
+            if(!queueList) return;
+            if(queue.length === 0) { queueList.innerHTML = '<div style="text-align:center; padding:15px;">Antrian kosong</div>'; return; }
+            queueList.innerHTML = queue.map((q, idx) => `<div class="list-item"><span>${q.title || 'Video TikTok'}</span><button class="remove-queue" data-idx="${idx}">HAPUS</button></div>`).join('');
+            document.querySelectorAll('.remove-queue').forEach(btn => { btn.addEventListener('click', () => { queue.splice(parseInt(btn.dataset.idx),1); localStorage.setItem('infinity_queue', JSON.stringify(queue)); renderQueue(); showToast('Dihapus dari antrian'); }); });
+        }
+        document.getElementById('addQueueBtn')?.addEventListener('click', () => { const url = document.getElementById('videoLink').value.trim(); if(!url) { showToast('Masukkan link dulu!', true); return; } queue.push({ url, title: 'Video Antrian' }); localStorage.setItem('infinity_queue', JSON.stringify(queue)); renderQueue(); showToast('✅ Ditambahkan ke antrian'); });
+        document.getElementById('clearQueueBtn')?.addEventListener('click', () => { queue = []; localStorage.setItem('infinity_queue', '[]'); renderQueue(); showToast('Antrian dikosongkan'); });
+        document.getElementById('processQueueBtn')?.addEventListener('click', async () => { if(queue.length===0){ showToast('Antrian kosong', true); return; } showToast(`⏳ Memproses ${queue.length} video...`); for(let i=0;i<queue.length;i++) { document.getElementById('videoLink').value = queue[i].url; await new Promise(r=>setTimeout(r,500)); await analyzeNow(); } showToast('✅ Semua antrian selesai!'); });
+        
+        // NOTIFICATION
+        document.getElementById('enableNotifBtn')?.addEventListener('click', async () => { if('Notification' in window) { const perm = await Notification.requestPermission(); notifPermission = perm === 'granted'; showToast(notifPermission ? 'Notifikasi aktif!' : 'Gagal aktifkan'); } });
+        
+        // SHORTENER
+        document.getElementById('shortenBtn')?.addEventListener('click', async () => { const url = document.getElementById('videoLink').value.trim() || currentData?.share_url; if(!url) { showToast('Masukkan link dulu!', true); return; } try { const res = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(url)}`); const shortUrl = await res.text(); document.getElementById('shortenResult').innerHTML = `<a href="${shortUrl}" target="_blank" style="color:#39ff14;">${shortUrl}</a> <i class="fa-regular fa-copy" style="cursor:pointer;" onclick="navigator.clipboard.writeText('${shortUrl}')"></i>`; showToast('✅ Link pendek dibuat!'); } catch(e){ showToast('Gagal', true); } });
+        
+        // SHARE
+        document.getElementById('shareBtn')?.addEventListener('click', () => { if(currentData) { navigator.clipboard.writeText(currentData.share_url); showToast('✅ Link disalin! Bisa dishare ke WA/Telegram dll'); } });
+        document.getElementById('copyLinkBtn')?.addEventListener('click', () => { if(currentData) { navigator.clipboard.writeText(currentData.share_url); showToast('✅ Link disalin'); } });
+        
+        // QUALITY
+        const qualitySelect = document.getElementById('qualitySelect');
+        function getVideoQuality(url) { return qualitySelect?.value === 'sd' ? url.replace('.mp4', '_low.mp4') : url; }
+        
+        async function fetchTikTokData(url) {
+            let cleanUrl = url.trim();
+            if(!cleanUrl.includes('tiktok.com')) throw new Error('Link tidak valid!');
+            const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(cleanUrl)}`;
+            const res = await fetch(apiUrl);
+            if(!res.ok) throw new Error('Gagal mengambil data');
+            const json = await res.json();
+            if(json.code !== 0) throw new Error(json.msg || 'Link tidak valid');
+            const d = json.data;
+            return {
+                play: d.play,
+                music: d.music,
+                author: { unique_id: d.author?.unique_id || 'unknown', nickname: d.author?.nickname || 'Creator', signature: d.author?.signature || '✨ TikTok Creator ✨' },
+                digg_count: d.digg_count || 0,
+                comment_count: d.comment_count || 0,
+                play_count: d.play_count || 0,
+                share_count: d.share_count || 0,
+                title: d.title || '✨ TikTok Video ✨',
+                share_url: d.share_url || cleanUrl
+            };
+        }
+        
+        function renderPreview(data) {
+            currentData = data;
+            document.getElementById('mediaPreview').innerHTML = `<video controls preload="metadata"><source src="${data.play}" type="video/mp4"></video>`;
+            document.getElementById('statsPreview').innerHTML = `
+                <div class="stat-item"><div class="stat-value">❤️ ${formatNumber(data.digg_count)}</div><div>Likes</div></div>
+                <div class="stat-item"><div class="stat-value">💬 ${formatNumber(data.comment_count)}</div><div>Comments</div></div>
+                <div class="stat-item"><div class="stat-value">👁️ ${formatNumber(data.play_count)}</div><div>Views</div></div>
+                <div class="stat-item"><div class="stat-value">🔄 ${formatNumber(data.share_count)}</div><div>Shares</div></div>
+            `;
+            document.getElementById('infoPreview').innerHTML = `<div><strong style="color:#00f2fe;">@${data.author.unique_id}</strong> (${data.author.nickname})</div><div style="font-size:11px; margin-top:5px;">📝 ${data.author.signature}</div><div style="font-size:11px; margin-top:5px;">📌 ${data.title}</div>`;
+            document.getElementById('previewCard').style.display = 'block';
+        }
+        
+        async function analyzeNow() {
+            const rawUrl = document.getElementById('videoLink').value.trim();
+            if(!rawUrl) { showToast('⚠️ Masukkan link TikTok!', true); return false; }
+            if(isLoading) return false;
+            isLoading = true;
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ANALYZING...';
+            try {
+                const data = await fetchTikTokData(rawUrl);
+                renderPreview(data);
+                showToast('✅ Preview siap! Klik VIDEO HD untuk download');
+                return true;
+            } catch(err) { showToast(err.message, true); return false; }
+            finally { isLoading = false; analyzeBtn.disabled = false; analyzeBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> ANALYZE & PREVIEW'; }
+        }
+        
+        document.getElementById('analyzeBtn').addEventListener('click', analyzeNow);
+        document.getElementById('downloadVideoBtn').addEventListener('click', () => { if(currentData) { downloadFile(getVideoQuality(currentData.play), `Infinity_Video_${randomSuffix()}.mp4`); saveHistory(currentData.share_url, currentData.title); } });
+        document.getElementById('downloadAudioBtn').addEventListener('click', () => { if(currentData?.music) downloadFile(currentData.music, `Infinity_Audio_${randomSuffix()}.mp3`); else showToast('Audio tidak tersedia', true); });
+        document.getElementById('newDownloadBtn').addEventListener('click', () => { document.getElementById('previewCard').style.display = 'none'; document.getElementById('videoLink').value = ''; currentData = null; });
+        
+        renderHistory();
+        renderQueue();
+        
+        console.log('🚀 InfiNity Dizz v2.0 | NeoBrutalism Premium | Ultimate Protection Active');
+    })();
+</script>
+</body>
+</html>
